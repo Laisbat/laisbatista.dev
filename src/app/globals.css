@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * TEMA
+ * Todo o visual vem destes tokens. Para trocar o design, mude os valores
+ * abaixo (ou crie outro bloco [data-theme="..."]) sem mexer nos componentes.
+ */
+:root,
+[data-theme="arcade"] {
+  --bg: #0a0b14;
+  --surface: #12152a;
+  --surface-2: #1a1e3a;
+  --border: #2a2f5c;
+  --text: #e8eaff;
+  --muted: #9aa0d0;
+  --primary: #7cf29a; /* verde "XP" */
+  --primary-ink: #04140a;
+  --accent: #ff5fd2; /* magenta */
+  --accent-2: #4fd8ff; /* ciano */
+  --radius: 6px;
+  --shadow-pixel: 4px 4px 0 0 #000;
+  --grid-line: rgba(124, 242, 154, 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --radius-theme: var(--radius);
+  --shadow-pixel: var(--shadow-pixel);
+  --font-sans: var(--font-body);
+  --font-pixel: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+/* Efeito CRT sutil no hero */
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Barra de XP */
+.xp-seg {
+  height: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.xp-seg--on {
+  background: var(--primary);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+@supports (animation-timeline: view()) {
+  .xp-seg--on {
+    animation: xp-fill linear both;
+    animation-timeline: view();
+    /* cada segmento acende um pouco depois do anterior */
+    animation-range: entry calc(var(--i) * 4%) entry calc(30% + var(--i) * 4%);
+  }
+}
+@keyframes xp-fill {
+  from {
+    background: var(--surface-2);
+    box-shadow: none;
+  }
+  to {
+    background: var(--primary);
+  }
+}
